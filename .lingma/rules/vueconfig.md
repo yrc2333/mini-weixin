@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Vue3 + TypeScript 开发规范
 
 ## Vue 组件规范

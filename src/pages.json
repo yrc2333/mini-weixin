@@ -41,12 +41,12 @@
   },
   "pages": [
     {
-      "path": "pages/index/index",
+      "path": "pages/backEnd/backEnd",
       "type": "home",
-      "layout": "tabbar",
+      "layout": "default",
       "style": {
-        "navigationStyle": "custom",
-        "navigationBarTitleText": "首页"
+        "navigationBarTitleText": "后台管理",
+        "navigationStyle": "custom"
       }
     },
     {
@@ -71,6 +71,15 @@
       "layout": "default",
       "style": {
         "navigationBarTitleText": "Vue Query 请求演示"
+      }
+    },
+    {
+      "path": "pages/index/index",
+      "type": "page",
+      "layout": "tabbar",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "首页"
       }
     }
   ],

@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # 样式和 CSS 开发规范
 
 ## UnoCSS 原子化 CSS

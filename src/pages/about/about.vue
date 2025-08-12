@@ -10,13 +10,6 @@
 <script lang="ts" setup>
 import RequestComp from './components/request.vue'
 
-// 奇怪：同样的代码放在 vue 里面不会校验到错误，放在 .ts 文件里面会校验到错误
-// const testOxlint = (name: string) => {
-//   console.log('oxlint')
-// }
-// testOxlint('oxlint')
-console.log('about')
-
 function gotoAlova() {
   uni.navigateTo({
     url: '/pages/about/alova',

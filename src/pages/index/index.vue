@@ -1,5 +1,5 @@
 <!-- 使用 type="home" 属性设置首页，其他页面不需要设置，默认为page -->
-<route lang="jsonc" type="home">
+<route lang="jsonc">
 {
   "layout": "tabbar",
   "style": {
