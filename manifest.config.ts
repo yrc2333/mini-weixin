@@ -123,12 +123,15 @@ export default defineManifestConfig({
       // 是否启用 ES6 转 ES5
       es6: true,
       minified: true,
+
     },
+
     optimization: {
       subPackages: true,
     },
     // styleIsolation: 'shared',
     usingComponents: true,
+
     // __usePrivacyCheck__: true,
   },
   'mp-alipay': {

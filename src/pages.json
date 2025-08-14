@@ -14,6 +14,9 @@
       "^(?!z-paging-refresh|z-paging-load-more)z-paging(.*)": "z-paging/components/z-paging$1/z-paging$1.vue"
     }
   },
+  "window": {
+    "pageOrientation": "landscape"
+  },
   "tabBar": {
     "custom": true,
     "color": "#999999",
@@ -45,7 +48,6 @@
       "type": "home",
       "layout": "default",
       "style": {
-        "navigationBarTitleText": "后台管理",
         "navigationStyle": "custom"
       }
     },
