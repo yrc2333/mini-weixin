@@ -14,11 +14,11 @@ import { computed, onUnmounted, ref } from 'vue'
 const isRunning = ref(false)
 const currentTime = ref(45 * 60) // 调整为45分钟(单位:秒)
 const workDuration = 45 * 60 // 工作时间45分钟
-const isWorkMode = ref(true) // 保持工作模式
+
 const timer = ref<any>()
 
 // 添加主题状态
-const isDarkMode = ref(false)
+const isDarkMode = ref(true)
 
 // 添加当前时间状态（用于桌面时钟）
 const currentTimeOfDay = ref(new Date())
@@ -141,9 +141,20 @@ function hdPlayed() {
 
 // 添加退出小程序功能
 function exitApp() {
-  // #ifdef MP-WEIXIN
   uni.exitMiniProgram()
-  // #endif
+}
+
+// 添加长按取消倒计时功能
+function cancelTimer() {
+  uni.showModal({
+    title: '确认取消',
+    content: '确定要取消当前计时吗？',
+    success: (res) => {
+      if (res.confirm) {
+        resetTimer()
+      }
+    },
+  })
 }
 </script>
 
@@ -167,22 +178,20 @@ function exitApp() {
     >
       <!-- 主题切换按钮移到左上角并调整大小 -->
       <cover-view
-        v-if="showButtons && !isRunning"
+        v-if="showButtons"
         class="absolute left-4 top-4 z-20 h-8 w-8 flex items-center justify-center rounded-full shadow-md backdrop-blur-sm transition-colors"
         :class="isDarkMode ? 'bg-gray-700 text-yellow-300' : 'bg-white/80 text-gray-700'"
         @click.stop="toggleTheme"
       >
-        <cover-view v-if="!isDarkMode" class="text-lg">
-          🌙
+        <cover-view class="text-xs">
+          {{ isDarkMode ? '🌙' : '☀️' }}
         </cover-view>
-        <cover-view v-else class="text-lg">
-          ☀️
-        </cover-view>
+
       </cover-view>
 
       <!-- 添加退出按钮到右上角 -->
       <cover-view
-        v-if="showButtons && !isRunning"
+        v-if="showButtons "
         class="absolute right-4 top-4 z-20 h-8 w-8 flex items-center justify-center rounded-full bg-red-500 text-white shadow-md backdrop-blur-sm transition-colors"
         @click.stop="exitApp"
       >
@@ -212,24 +221,25 @@ function exitApp() {
       <!-- 番茄时钟控制按钮 -->
       <cover-view v-if="!isRunning" class="flex items-center justify-center">
         <cover-view
-          class="rounded-full px-6 py-3 text-white font-bold shadow-lg transition-all"
-          :class="isRunning
-            ? 'bg-red-500 hover:bg-red-600'
-            : 'bg-green-500 hover:bg-green-600'"
+          class="rounded-full bg-green-500 px-6 py-3 text-white font-bold shadow-lg transition-all hover:bg-green-600"
           @click.stop="toggleTimer"
         >
-          {{ isRunning ? '暂停番茄时钟' : '开始番茄时钟' }}
+          开始
         </cover-view>
       </cover-view>
 
       <!-- 番茄时钟进度条 (仅在开始后显示) -->
       <cover-view v-if="isRunning" class="max-w-md w-4/5">
-        <cover-view class="h-4 overflow-hidden rounded-full bg-gray-200">
+        <cover-view
+          class="h-4 overflow-hidden rounded-full bg-gray-200"
+          @longpress="cancelTimer"
+        >
           <cover-view
             class="h-full bg-red-500 transition-all duration-1000 ease-linear"
             :style="{ width: `${progressPercentage}%` }"
           />
         </cover-view>
+
       </cover-view>
 
     </cover-view>
