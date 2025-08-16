@@ -203,9 +203,9 @@ function cancelTimer() {
       <!-- 桌面时钟 -->
       <cover-view class="flex flex-col items-center justify-center">
         <cover-view
-          class="mb-2 text-6xl font-bold font-mono"
+          class="mb-2 text-6xl font-bold"
           :class="isDarkMode ? 'text-white' : 'text-gray-800'"
-          style="min-width: 300rpx; text-align: center;"
+          style="min-width: 300rpx; text-align: center;font-family: 'WeChatSansSS';"
         >
           {{ formattedCurrentTime }}
         </cover-view>
